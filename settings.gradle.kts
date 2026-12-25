@@ -11,6 +11,7 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
+
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
@@ -30,4 +31,13 @@ plugins {
 }
 
 rootProject.name = "PulseBLE"
+
 include(":app")
+include(":core:model")
+include(":core:ble")
+include(":core:database")
+include(":core:datastore")
+include(":core:ui")
+include(":feature:scanner")
+include(":feature:radar")
+include(":feature:history")

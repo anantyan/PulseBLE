@@ -8,22 +8,51 @@ plugins {
 
 android {
     namespace = "com.anantyan.pulseble"
-    compileSdk = 37
+    compileSdk = 36
+
+    val ciVersionCode = providers.gradleProperty("versionCode").orNull?.toIntOrNull() ?: 7
+    val ciVersionName = providers.gradleProperty("versionName").orNull?.takeIf { it.isNotBlank() } ?: "1.0.7"
+
+    val releaseStorePath = providers.environmentVariable("SIGNING_KEYSTORE_PATH").orNull
+    val releaseStorePassword = providers.environmentVariable("SIGNING_KEYSTORE_PASSWORD").orNull
+    val releaseKeyAlias = providers.environmentVariable("SIGNING_KEY_ALIAS").orNull
+    val releaseKeyPassword = providers.environmentVariable("SIGNING_KEY_PASSWORD").orNull
+    val releaseStoreFile = releaseStorePath?.takeIf { it.isNotBlank() }?.let(::file)
+    val hasReleaseSigning = releaseStoreFile?.isFile == true &&
+        !releaseStorePassword.isNullOrBlank() &&
+        !releaseKeyAlias.isNullOrBlank() &&
+        !releaseKeyPassword.isNullOrBlank()
 
     defaultConfig {
         applicationId = "com.anantyan.pulseble"
         minSdk = 24
-        targetSdk = 37
-        versionCode = 6
-        versionName = "1.0.6"
+        targetSdk = 35
+        versionCode = ciVersionCode
+        versionName = ciVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = releaseStoreFile
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
-            isMinifyEnabled = false
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            signingConfig = signingConfigs.getByName(if (hasReleaseSigning) "release" else "debug")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
 
@@ -46,31 +75,34 @@ android {
     }
 }
 
-kotlin {
-    jvmToolchain(17)
-}
-
 dependencies {
     val composeBom = platform(libs.androidx.compose.bom)
     implementation(composeBom)
     androidTestImplementation(composeBom)
 
-    // Core Android
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
-    implementation(libs.androidx.activity.compose)
+    implementation(project(":core:model"))
+    implementation(project(":core:ble"))
+    implementation(project(":core:database"))
+    implementation(project(":core:datastore"))
+    implementation(project(":core:ui"))
+    implementation(project(":feature:scanner"))
+    implementation(project(":feature:radar"))
+    implementation(project(":feature:history"))
 
-    // Architecture & Lifecycle
+    // Core Android & Lifecycle
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
 
     // Compose UI & Material 3
     implementation(libs.androidx.compose.ui)
-    implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.compose.animation)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.icons.extended)
 
-    // Jetpack Navigation Compose
+    // Navigation Compose
     implementation(libs.androidx.navigation.compose)
 
     // Dagger Hilt
@@ -78,19 +110,14 @@ dependencies {
     ksp(libs.hilt.compiler)
     implementation(libs.androidx.hilt.navigation.compose)
 
-    // Room Database
-    implementation(libs.androidx.room.runtime)
-    implementation(libs.androidx.room.ktx)
-    ksp(libs.androidx.room.compiler)
-
     // Debugging Tools
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
     // Unit Testing
     testImplementation(libs.junit)
+    testImplementation(libs.mockk)
     testImplementation(libs.kotlinx.coroutines.test)
-    testImplementation(libs.app.cash.turbine)
 
     // Instrumented Testing
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
