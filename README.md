@@ -65,7 +65,7 @@
 
 ## Digital Forensics &amp; Field Use Cases
 
-PulseBLE is designed as a lightweight companion for **mobile digital forensics, incident response, and physical RF sweeps** — pairing with [WaVault](https://github.com/anantyan/WaVault) (offline WhatsApp archive analysis) to keep field evidence strictly on-device:
+PulseBLE is designed for **mobile digital forensics, incident response, and physical RF sweeps**, keeping all field sightings strictly on-device:
 
 - **RF Site Triage &amp; Peripheral Discovery:** Rapidly enumerate active Bluetooth LE devices, IoT hardware, smartwear, ESP32/embedded transmitters, and beacon broadcasts in a controlled room or vehicle without cloud lookups.
 - **Rogue Tracker &amp; Concealed Beacon Localization:** Identify suspicious Apple Find My / AirTag-class, Samsung, Xiaomi, Google Fast Pair, and Eddystone advertisements, then switch to the Radar view with EMA-smoothed RSSI sparklines and haptic pulses to physically close in on the source.
