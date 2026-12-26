@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108" role="img" aria-label="PulseBLE icon: concentric radar rings with a Bluetooth symbol">
+  <rect x="0" y="0" width="108" height="108" rx="24" fill="#28665E" />
+  <!-- Northeast radar sweep wedge -->
+  <path d="M54,54 L54,24 A30,30 0 0,1 80,39 Z" fill="#AEEDE2" fill-opacity="0.22" />
+  <!-- Concentric radar rings inside adaptive safe zone -->
+  <circle cx="54" cy="54" r="30" fill="none" stroke="#AEEDE2" stroke-opacity="0.34" stroke-width="2.2" />
+  <circle cx="54" cy="54" r="20" fill="none" stroke="#AEEDE2" stroke-opacity="0.6" stroke-width="2.2" />
+  <!-- Subtle crosshair ticks -->
+  <path d="M54,21 V26 M54,82 V87 M21,54 H26 M82,54 H87" fill="none" stroke="#AEEDE2" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" />
+  <!-- Sweep leading line -->
+  <line x1="54" y1="54" x2="77.2" y2="39.5" stroke="#AEEDE2" stroke-opacity="0.7" stroke-width="1.8" stroke-linecap="round" />
+  <!-- Detected BLE beacon blip -->
+  <circle cx="72" cy="36" r="3.6" fill="#AEEDE2" />
+  <!-- Geometric Bluetooth rune centered at (54, 54) -->
+  <path
+    d="M44.5,45.5 L63.5,62 L54,70.5 V37.5 L63.5,46 L44.5,62.5"
+    fill="none"
+    stroke="#AEEDE2"
+    stroke-width="4.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

@@ -43,7 +43,6 @@ import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Radar
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.ButtonDefaults
@@ -110,7 +109,6 @@ fun ScannerScreen(
     onDismissError: () -> Unit,
     modifier: Modifier = Modifier,
     onUpdateCustomName: (String, String) -> Unit = { _, _ -> },
-    onOpenSettingsClick: (() -> Unit)? = null,
 ) {
     var showFilterPanel by remember { mutableStateOf(false) }
     var renamingDevice by remember { mutableStateOf<BleDevice?>(null) }
@@ -266,17 +264,7 @@ fun ScannerScreen(
                     )
                 }
 
-                if (onOpenSettingsClick != null) {
-                    IconButton(onClick = onOpenSettingsClick) {
-                        Icon(
-                            imageVector = Icons.Default.Settings,
-                            contentDescription = "Pengaturan",
-                            tint = colorScheme.onSurfaceVariant,
-                        )
-                    }
-                } else {
-                    Spacer(modifier = Modifier.width(8.dp))
-                }
+                Spacer(modifier = Modifier.width(8.dp))
             },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = colorScheme.background),
         )

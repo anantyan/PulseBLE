@@ -1,0 +1,32 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer radar ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,24 A30,30 0 1,0 54,84 A30,30 0 1,0 54,24 Z"
+        android:strokeAlpha="0.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.2" />
+    <!-- Inner radar ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,34 A20,20 0 1,0 54,74 A20,20 0 1,0 54,34 Z"
+        android:strokeAlpha="0.75"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.2" />
+    <!-- Target blip -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M72,32.4 A3.6,3.6 0 1,0 72,39.6 A3.6,3.6 0 1,0 72,32.4 Z" />
+    <!-- Centered Bluetooth rune -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M44.5,45.5 L63.5,62 L54,70.5 L54,37.5 L63.5,46 L44.5,62.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4.4" />
+</vector>

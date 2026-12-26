@@ -36,7 +36,6 @@ import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.NearMe
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -82,7 +81,6 @@ fun HistoryScreen(
     onDeleteDeviceClick: (String) -> Unit,
     onClearAllHistoryClick: () -> Unit,
     modifier: Modifier = Modifier,
-    onOpenSettingsClick: (() -> Unit)? = null,
 ) {
     var showClearConfirmDialog by remember { mutableStateOf(false) }
     var isSearchVisible by remember { mutableStateOf(true) }
@@ -176,15 +174,6 @@ fun HistoryScreen(
                         Icon(
                             imageVector = Icons.Default.DeleteSweep,
                             contentDescription = "Hapus Semua Riwayat",
-                            tint = colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-                if (onOpenSettingsClick != null) {
-                    IconButton(onClick = onOpenSettingsClick) {
-                        Icon(
-                            imageVector = Icons.Default.Settings,
-                            contentDescription = "Pengaturan",
                             tint = colorScheme.onSurfaceVariant,
                         )
                     }
