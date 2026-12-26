@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Offline-first Android Bluetooth LE forensic scanner, RF proximity radar, and local device discovery logger.</b><br>
-  Part of a privacy-first mobile digital forensics toolkit alongside <a href="https://github.com/anantyan/WaVault">WaVault</a> —<br>
+  Part of a privacy-first mobile digital forensics toolkit —<br>
   built with Kotlin, Jetpack Compose, Material 3, and multi-module Clean Architecture.
 </p>
 
